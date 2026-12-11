@@ -68,7 +68,28 @@ export const Route = createFileRoute("/rentals/$id")({
 
 const field = "mt-1 h-10 w-full rounded-md border border-input bg-background px-3 text-sm";
 
+// Listings an admin has not approved are visible only to their owner and admins.
 function Detail() {
+  const l = Route.useLoaderData();
+  const { userId, role, loading } = useAuth();
+  if (l.status !== "approved" && l.owner_id !== userId && role !== "admin") {
+    return (
+      <PageShell>
+        <div className="container-page py-24 text-center">
+          <h1 className="text-2xl font-bold">{loading ? "Loading…" : "This listing is not available"}</h1>
+          {!loading && (
+            <Button asChild variant="accent" className="mt-6">
+              <Link to="/rentals">Browse rentals</Link>
+            </Button>
+          )}
+        </div>
+      </PageShell>
+    );
+  }
+  return <DetailBody />;
+}
+
+function DetailBody() {
   const l = Route.useLoaderData();
   const fav = useFavorites();
   const [img, setImg] = useState(0);
