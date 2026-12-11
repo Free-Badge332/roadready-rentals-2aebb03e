@@ -274,7 +274,8 @@ export class ApiClient {
         try {
           errData = await response.json();
           if (typeof errData === "object" && errData !== null) {
-            const maybeMsg = (errData as { message?: string | string[] }).message;
+            const fields = errData as { message?: string | string[]; error?: string | string[] };
+            const maybeMsg = fields.message ?? fields.error;
             if (Array.isArray(maybeMsg)) {
               errorMessage = maybeMsg.join(", ");
             } else if (typeof maybeMsg === "string") {
