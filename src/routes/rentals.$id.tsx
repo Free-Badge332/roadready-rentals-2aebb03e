@@ -329,7 +329,7 @@ function RequestDialog({ l }: { l: L }) {
           {isListingActive ? "Request to rent" : "Unavailable"}
         </Button>
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent className="max-h-[90dvh] w-[calc(100vw-1.5rem)] max-w-lg overflow-y-auto overflow-x-hidden p-4 sm:p-6">
         <DialogHeader>
           <DialogTitle>Rent {l.title}</DialogTitle>
         </DialogHeader>
@@ -512,7 +512,7 @@ function ReportDialog({ l }: { l: L }) {
           Report suspicious listing
         </button>
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent className="max-h-[90dvh] w-[calc(100vw-1.5rem)] max-w-lg overflow-y-auto overflow-x-hidden p-4 sm:p-6">
         <DialogHeader>
           <DialogTitle>Report this listing</DialogTitle>
         </DialogHeader>
