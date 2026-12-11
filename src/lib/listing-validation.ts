@@ -48,6 +48,7 @@ export function canFeatureListing(l: { status: string; premium?: boolean | null;
 }
 
 /** Renter-facing search hides listings the owner has marked unavailable. */
-export function isPubliclyAvailable(l: { available?: boolean | null }): boolean {
-  return l.available !== false;
+/** Renters only see listings an admin approved that are currently available. */
+export function isPubliclyAvailable(l: { available?: boolean | null; status?: string | null }): boolean {
+  return l.status === "approved" && l.available !== false;
 }

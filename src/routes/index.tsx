@@ -31,7 +31,8 @@ function Index() {
   const categoriesRes = useQuery(activeCategoriesQuery);
   const activeCategories = categoriesRes.data ?? [];
   const homeCats = activeCategories.slice(0, 8);
-  const featured = [...data].sort((a, b) => Number(b.premium) - Number(a.premium)).slice(0, 6);
+  // Only listings an admin marked as featured appear here.
+  const featured = data.filter((l) => l.premium === true).slice(0, 6);
   const recent = [...data]
     .sort((a, b) => String((b as { created_at?: string }).created_at ?? "").localeCompare(String((a as { created_at?: string }).created_at ?? "")))
     .slice(0, 4);
@@ -63,12 +64,12 @@ function Index() {
         )}
       </section>
 
-      <section className="container-page mt-20">
+      {featured.length > 0 && <section className="container-page mt-20">
         <SectionHead title="Featured rentals" sub="Homes, vehicles and equipment" link={{ to: "/rentals", label: "View all" }} />
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((l) => <ListingCard key={l.id} l={l} />)}
         </div>
-      </section>
+      </section>}
 
       <TrustSection />
 

@@ -55,7 +55,12 @@ describe("priceLimitError (OWN-03)", () => {
 });
 
 describe("availability rules (OWN-04, OWN-07)", () => {
-  it("hides unavailable listings from renters", () => expect(isPubliclyAvailable({ available: false })).toBe(false));
+  it("hides unavailable listings from renters", () => expect(isPubliclyAvailable({ status: "approved", available: false })).toBe(false));
+  it("hides listings an admin has not approved", () => {
+    expect(isPubliclyAvailable({ status: "pending", available: true })).toBe(false);
+    expect(isPubliclyAvailable({ status: "draft" })).toBe(false);
+  });
+  it("shows approved, available listings", () => expect(isPubliclyAvailable({ status: "approved", available: true })).toBe(true));
   it("cannot feature an unavailable listing", () =>
     expect(canFeatureListing({ status: "approved", premium: false, available: false })).toBe(false));
   it("can feature an available approved listing", () =>
